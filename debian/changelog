@@ -1,3 +1,17 @@
+ghidra (12.2-0lemesre1) stable; urgency=medium
+
+  * New upstream release 12.2.
+  * Upstream now compiles for and requires Java 25: build with
+    openjdk-25-jdk-headless, depend on openjdk-25-jdk.
+  * Gradle 9.8.0, as pinned by the upstream wrapper, which moved from
+    Ghidra/RuntimeScripts/Common/support/ to Ghidra/RuntimeScripts/support/.
+  * Upstream dropped 7-Zip-JBinding (GP-7095): no more native 7-Zip
+    libraries to prune, and the arm64 built-in zip setting in
+    launch.properties is gone with them.
+  * lintian: class file version 69 (Java 25) overridden for the whole tree.
+
+ -- Eric Lemesre <eric.lemesre@gmail.com>  Sun, 29 Nov 2026 22:50:23 +0100
+
 ghidra (12.1.4-0lemesre1) stable; urgency=medium
 
   * Build from source of upstream 12.1.4 for Debian trixie and later,

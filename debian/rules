@@ -1,6 +1,7 @@
 #!/usr/bin/make -f
 # Ghidra built from source with the Gradle release pinned by upstream
-# (Ghidra/RuntimeScripts/Common/support/gradle/gradle-wrapper.properties):
+# (Ghidra/RuntimeScripts/support/gradle/gradle-wrapper.properties, under
+# RuntimeScripts/Common/ up to 12.1):
 # Debian's gradle (4.x) is far too old. The build needs network access for
 # Gradle itself (checked below by SHA-256), for the non-Maven dependencies
 # of gradle/support/fetchDependencies.gradle (each one checked by SHA-256
@@ -9,15 +10,15 @@
 
 include /usr/share/dpkg/architecture.mk
 
-GRADLE_VERSION := 9.7.1
-GRADLE_SHA256 := acd53f1edaf02f1a8ff99879f8a34b302661a057d9b063ae9e35b552f804d20a
+GRADLE_VERSION := 9.8.0
+GRADLE_SHA256 := bafd5ce9cfaea0fbccfdc8439a1ac42fbd4cd9c89dc9a988228d8a2639a58e6c
 GRADLE_DIR := $(CURDIR)/debian/.gradle-dist
 GRADLE := $(GRADLE_DIR)/gradle-$(GRADLE_VERSION)/bin/gradle
 
 NJOBS := $(or $(patsubst parallel=%,%,$(filter parallel=%,$(DEB_BUILD_OPTIONS))),1)
 GRADLE_FLAGS := --no-daemon --console=plain --max-workers=$(NJOBS)
 
-export JAVA_HOME := /usr/lib/jvm/java-21-openjdk-$(DEB_HOST_ARCH)
+export JAVA_HOME := /usr/lib/jvm/java-25-openjdk-$(DEB_HOST_ARCH)
 # Some bundled jars hold non-ASCII class names (jgrapht's
 # SørensenIndexLinkPrediction): under the C locale of a build chroot the JVM
 # cannot map them to paths and the distribution step fails.
@@ -27,11 +28,7 @@ export GRADLE_USER_HOME := $(CURDIR)/debian/.fakehome/.gradle
 export _JAVA_OPTIONS := -Duser.home=$(CURDIR)/debian/.fakehome
 
 DEST := debian/ghidra/usr/lib/ghidra
-SEVENZIP := $(DEST)/Ghidra/Features/FileFormats/data/sevenzipnativelibs
 ICONS := Ghidra/Framework/Gui/src/main/resources/images
-# 7-Zip-JBinding ships native libraries for every system; only this
-# architecture's is kept (there is none for arm64).
-SEVENZIP_KEEP := $(if $(filter amd64,$(DEB_HOST_ARCH)),Linux-amd64)
 
 %:
 	dh $@
@@ -63,13 +60,6 @@ override_dh_auto_install:
 	mkdir -p debian/.dist debian/ghidra/usr/lib
 	unzip -q build/dist/ghidra_*.zip -d debian/.dist
 	mv debian/.dist/ghidra_* $(DEST)
-	find $(SEVENZIP) -mindepth 1 -maxdepth 1 \
-		$(if $(SEVENZIP_KEEP),! -name $(SEVENZIP_KEEP)) -exec rm -rf {} +
-ifeq ($(DEB_HOST_ARCH),arm64)
-	printf '%s\n' '' '# Debian arm64: no 7-Zip-JBinding library for this architecture' \
-		'VMARGS=-Dghidra.file.formats.zip.ZipFileSystemFactory.USE_BUILTIN_ZIP_SUPPORT=true' \
-		>> $(DEST)/support/launch.properties
-endif
 	set -e; for s in 16 24 32 48 64 128 256; do \
 		install -D -m 0644 $(ICONS)/GhidraIcon$$s.png \
 			debian/ghidra/usr/share/icons/hicolor/$${s}x$${s}/apps/ghidra.png; \

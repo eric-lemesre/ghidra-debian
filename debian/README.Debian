@@ -7,7 +7,7 @@ The program lives in /usr/lib/ghidra, read-only. Commands:
   ghidra-analyzeHeadless    automated analysis (support/analyzeHeadless)
   ghidra-pyghidraRun        PyGhidra (support/pyghidraRun)
 
-Java: Ghidra needs a JDK 21 or later, not a JRE: scripts are compiled at run
+Java: Ghidra needs a JDK 25 or later, not a JRE: scripts are compiled at run
 time. The launcher takes the JDK found on the PATH (update-alternatives
 --config java); if it finds no suitable one, it asks once for a JDK home and
 remembers it. Set JAVA_HOME_OVERRIDE in
@@ -25,8 +25,8 @@ settings directory; python3-venv is needed for that.
 Extensions are installed per user (user settings directory), the read-only
 installation is never modified.
 
-arm64: 7-Zip-JBinding has no native library for this architecture. The
-built-in zip support is enabled in launch.properties, and the 7zip package
-(7z/7zz commands) lets Ghidra open other archive formats.
+Archives: since 12.2 Ghidra reads zip, 7z, bzip2 and xz through Apache
+commons-compress, on every architecture. The 7zip package (7z/7zz commands)
+adds cabarc archives and zstd compression.
 
  -- Eric Lemesre <eric.lemesre@gmail.com>  Tue, 13 Oct 2026 08:30:00 +0200

@@ -41,8 +41,8 @@ Commandes installées :
 | `ghidra-analyzeHeadless` | analyse automatisée, sans interface |
 | `ghidra-pyghidraRun` | PyGhidra (scripts Python 3) |
 
-Ghidra a besoin d'un **JDK** 21 ou plus (il compile les scripts à
-l'exécution) : le paquet tire `openjdk-21-jdk`, ou accepte `openjdk-25-jdk`.
+Ghidra a besoin d'un **JDK** 25 ou plus depuis la 12.2 (il compile les
+scripts à l'exécution) : le paquet tire `openjdk-25-jdk`.
 Détails (choix du JDK, PyGhidra, réglages utilisateur) dans
 [`debian/README.Debian`](debian/README.Debian).
 

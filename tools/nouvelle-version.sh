@@ -16,7 +16,7 @@ echo "== archive du tag $TAG"
 curl -fsSL --retry 3 -o "$tmp/src.tar.gz" "$GHIDRA_UPSTREAM/archive/refs/tags/$TAG.tar.gz"
 sum=$(sha256sum "$tmp/src.tar.gz" | cut -d' ' -f1)
 props=$(tar -xzOf "$tmp/src.tar.gz" --wildcards \
-    '*/Ghidra/RuntimeScripts/Common/support/gradle/gradle-wrapper.properties')
+    '*/Ghidra/RuntimeScripts/*support/gradle/gradle-wrapper.properties')
 app=$(tar -xzOf "$tmp/src.tar.gz" --wildcards '*/Ghidra/application.properties')
 
 gradle=$(sed -n 's/.*gradle-\([0-9.]*\)-bin\.zip.*/\1/p' <<<"$props")

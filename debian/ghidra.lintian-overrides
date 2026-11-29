@@ -21,8 +21,10 @@ privacy-breach-uses-embedded-file * [usr/lib/ghidra/docs/GhidraClass/Debugger/*]
 privacy-breach-logo * [usr/lib/ghidra/Ghidra/Features/GhidraServer/data/yajsw-stable-*/doc/*]
 # Velocity template of the YAJSW service wrapper, rendered into a script.
 script-not-executable [usr/lib/ghidra/Ghidra/Features/GhidraServer/data/yajsw-stable-*/templates/daemon.vm]
-# Multi-release jar: classes for Java 25 are only loaded by a Java 25 JVM.
-unknown-java-class-version * [usr/lib/ghidra/Ghidra/Framework/Generic/lib/bcprov-*.jar]
+# Since 12.2 Ghidra is compiled for Java 25 (class file version 69), which
+# the lintian of trixie does not know yet; the package depends on
+# openjdk-25-jdk.
+unknown-java-class-version * [usr/lib/ghidra/*]
 # Packaging metadata of the PyGhidra wheel, not an executable script.
 unusual-interpreter /usr/bin/python [usr/lib/ghidra/Ghidra/Features/PyGhidra/pypkg/setup.py]
 # Upstream documents the commands in its HTML manual (Help menu, docs/).
